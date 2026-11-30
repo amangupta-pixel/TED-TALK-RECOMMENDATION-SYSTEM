@@ -1,0 +1,14 @@
+# Task 9 – Observations: Building a Hybrid Recommendation Model
+
+1. Successfully combined Content-Based Filtering and Collaborative Filtering to develop a Hybrid Recommendation Model for TED Talks.
+2. The Content-Based Filtering model recommended TED Talks based on similarities in titles, descriptions, tags, and transcripts using TF-IDF vectorization and cosine similarity.
+3. The Collaborative Filtering model generated recommendations based on user ratings and similarities between user preferences.
+4. Both recommendation models were combined using a weighted scoring approach, assigning 50% weight to Content-Based Filtering and 50% weight to Collaborative Filtering.
+5. Duplicate recommendations were removed, and the combined recommendations were ranked according to their hybrid scores.
+6. The hybrid recommendation model was tested with different users to evaluate its ability to generate personalized recommendations.
+7. The hybrid model combines content similarity and user preferences, providing a more comprehensive recommendation approach than using either individual model alone.
+8. The final recommendations were saved for further analysis and evaluation.
+
+**Conclusion:**
+
+The Hybrid Recommendation Model was developed successfully by combining Content-Based Filtering and Collaborative Filtering. It provides personalized TED Talk recommendations by considering both the content of the talks and user interaction patterns.
