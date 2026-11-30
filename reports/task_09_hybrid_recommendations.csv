@@ -1,0 +1,41 @@
+talk_title,content_score,collaborative_score,content_normalized,collaborative_normalized,hybrid_score,rank,user_id
+Hans Rosling: Dejen que mi conjunto de datos cambie su mentalidad.,0.6698036798365128,0.0,1.0,0.0,0.5,1,USER_001
+Un recorrido por la renovación urbana de la mano de Majora Carter.,0.0,2.161065929470164,0.0,1.0,0.5,2,USER_001
+Hans Rosling revela nuevas ideas acerca de la pobreza,0.6578948386048262,0.0,0.9822204004095748,0.0,0.4911102002047874,3,USER_001
+Wade Davis visita culturas en peligro,0.6576868624542351,0.0,0.9819098972623812,0.0,0.4909549486311906,4,USER_001
+Nic Marks: el Índice de Planeta Feliz,0.6492984133737575,0.0,0.9693861543612895,0.0,0.48469307718064475,5,USER_001
+"David Pogue dice ""La Simplicidad Vende""",0.0,2.9231768208064253,0.0,1.0,0.5,1,USER_002
+Cómo podemos cambiar el rumbo del clima,0.6510826195073903,0.0,1.0,0.0,0.5,2,USER_002
+La convocatoria a la acción de Bono por África,0.6472842731491788,0.0,0.9941661069664471,0.0,0.49708305348322357,3,USER_002
+Al Gore: Una nueva concepción de la crisis climática,0.6380685659353913,0.0,0.9800116710505259,0.0,0.49000583552526294,4,USER_002
+Nomi Klein: Adictos al riesgo,0.6279631537141517,0.0,0.9644907342009362,0.0,0.4822453671004681,5,USER_002
+Ken Robinson dice que las escuelas matan la creatividad,0.6124025461538729,1.344455812670294,0.9651939767338598,0.8039702691969752,0.8845821229654175,1,USER_003
+El Personaje Norteamericano según Anna Deveare Smith,0.6344864979640619,0.0,1.0,0.0,0.5,2,USER_003
+Jehane Noujaim inspira un día mundial de cine,0.0,1.67227056046882,0.0,1.0,0.5,3,USER_003
+Dan Gilbert en nuestras expectativas erróneas,0.6245652705651032,0.0,0.9843633750587383,0.0,0.49218168752936914,4,USER_003
+"Amy Tan en ""¿Dónde se esconde la creatividad?""",0.6236086602120442,0.0,0.982855682844438,0.0,0.491427841422219,5,USER_003
+Cómo podemos cambiar el rumbo del clima,0.6351348212857233,0.0,1.0,0.0,0.5,1,USER_004
+Un recorrido por la renovación urbana de la mano de Majora Carter.,0.0,2.0863274674905576,0.0,1.0,0.5,2,USER_004
+La convocatoria a la acción de Bono por África,0.6340959463376521,0.0,0.9983643237415827,0.0,0.49918216187079134,3,USER_004
+Diseño y descubrimiento,0.6323581989277423,0.0,0.9956282945527057,0.0,0.49781414727635287,4,USER_004
+Emily Levine: la teoría del todo de una timadora,0.6319834184290092,0.0,0.9950382143269446,0.0,0.4975191071634723,5,USER_004
+Al Gore sobre cómo evitar la crisis climática,0.0,3.04726135944495,0.0,1.0,0.5,1,USER_005
+Wade Davis visita culturas en peligro,0.6581524631476366,0.0,1.0,0.0,0.5,2,USER_005
+Dan Gilbert en nuestras expectativas erróneas,0.6539924948962731,0.0,0.9936793243445928,0.0,0.4968396621722964,3,USER_005
+El Personaje Norteamericano según Anna Deveare Smith,0.653153515910418,0.0,0.9924045756612214,0.0,0.4962022878306107,4,USER_005
+Edward Burtynsky habla sobre paisajes manufacturados.,0.6504077714523335,0.0,0.9882326784005884,0.0,0.4941163392002942,5,USER_005
+Al Gore sobre cómo evitar la crisis climática,0.0,3.0840488595334907,0.0,1.0,0.5,1,USER_006
+Edward Burtynsky habla sobre paisajes manufacturados.,0.6553385928477721,0.0,1.0,0.0,0.5,2,USER_006
+Dan Gilbert en nuestras expectativas erróneas,0.6540406806926339,0.0,0.9980194785271258,0.0,0.4990097392635629,3,USER_006
+Emily Levine: la teoría del todo de una timadora,0.6528023394644481,0.0,0.9961298580443696,0.0,0.4980649290221848,4,USER_006
+Frank Gehry como un joven rebelde,0.6525098593274071,0.0,0.9956835541943705,0.0,0.49784177709718525,5,USER_006
+Frank Gehry como un joven rebelde,0.6383818361156708,0.0,1.0,0.0,0.5,1,USER_007
+Jehane Noujaim inspira un día mundial de cine,0.0,2.248270283228268,0.0,1.0,0.5,2,USER_007
+Dan Gilbert en nuestras expectativas erróneas,0.6347379592240338,0.0,0.9942920103839283,0.0,0.49714600519196417,3,USER_007
+Emily Levine: la teoría del todo de una timadora,0.6323188488306766,0.0,0.990502569243064,0.0,0.495251284621532,4,USER_007
+Cómo podemos cambiar el rumbo del clima,0.6311641481759754,0.0,0.9886937761518836,0.0,0.4943468880759418,5,USER_007
+Dan Dennett responde a Rick Warren,0.0,2.4020106450687204,0.0,1.0,0.5,1,USER_008
+Hans Rosling: Dejen que mi conjunto de datos cambie su mentalidad.,0.6610894447464288,0.0,1.0,0.0,0.5,2,USER_008
+Wade Davis visita culturas en peligro,0.6447355840367004,0.0,0.9752622571125739,0.0,0.48763112855628693,3,USER_008
+Hans Rosling revela nuevas ideas acerca de la pobreza,0.627425328003785,0.0,0.9490778184250753,0.0,0.47453890921253766,4,USER_008
+Nic Marks: el Índice de Planeta Feliz,0.626051764052746,0.0,0.9470000905745484,0.0,0.4735000452872742,5,USER_008
