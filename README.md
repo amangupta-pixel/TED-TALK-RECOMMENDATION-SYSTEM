@@ -1,14 +1,26 @@
 # AI Personalized TED Talks Recommendation System
 
-A content-based recommendation system that identifies TED Talks with similar textual content. The project uses Python, Pandas, Natural Language Processing (NLP), TF-IDF vectorization, and cosine similarity to represent and compare TED Talks.
+An AI-based TED Talks recommendation system that combines **Content-Based Filtering** and **Collaborative Filtering** to generate relevant and personalized TED Talk recommendations.
+
+The project uses Python, Natural Language Processing (NLP), TF-IDF vectorization, cosine similarity, user interaction data, and a Hybrid Recommendation Model. A Streamlit application provides an interactive interface for exploring TED Talks, submitting ratings, and viewing recommendations.
 
 ## Project Overview
 
-TED offers talks on a wide range of subjects. Finding talks related to a particular topic or an already-viewed talk can be easier with a recommendation system. This project explores a content-based approach: it analyzes the text associated with each talk and ranks other talks according to textual similarity.
+TED offers talks covering a wide range of subjects. Finding talks relevant to a user's interests and preferences can be challenging when the available collection is large.
 
-The current implementation uses the talk title, topics, description, and transcript to create a combined text representation. TF-IDF converts this text into numerical feature vectors, and cosine similarity compares those vectors. The system then returns the most similar talks while excluding the selected talk itself.
+This project develops a recommendation system using two complementary approaches:
 
-> **Project scope:** The current recommendation approach is based on talk content. It does not yet model individual user preferences, viewing history, or feedback.
+- **Content-Based Filtering:** Recommends TED Talks based on the textual content of talks that a user has positively rated.
+- **Collaborative Filtering:** Generates recommendations using rating patterns from users with similar preferences.
+- **Hybrid Recommendation:** Combines Content-Based Filtering and Collaborative Filtering using weighted scoring to produce a final ranked list.
+
+The system uses the talk title, topics, description, and transcript to create a combined text representation. TF-IDF converts this text into numerical feature vectors, and cosine similarity measures textual similarity between talks.
+
+A simulated user interaction dataset is also used to develop and demonstrate Collaborative Filtering and Hybrid Recommendation.
+
+The Streamlit application allows visitors to explore TED Talks, submit ratings, and receive personalized content-based recommendations. A separate hybrid recommendation demonstration allows users to explore recommendations generated from pre-generated simulated user profiles.
+
+> **Project scope:** Visitor ratings are used for personalized Content-Based recommendations. The Hybrid Recommendation demonstration uses simulated user profiles and their historical interactions; it does not directly use the current visitor's submitted ratings.
 
 ## Objectives
 
@@ -18,43 +30,33 @@ The current implementation uses the talk title, topics, description, and transcr
 - Combine relevant text fields into a single representation for each talk.
 - Convert talk text into numerical features using TF-IDF.
 - Compare talks using cosine similarity.
-- Generate and manually review sample recommendations.
-- Document the limitations of a TF-IDF-based content recommendation approach.
+- Develop a reusable Content-Based Recommendation Engine.
+- Prepare simulated user interaction data and a user-item matrix.
+- Implement a user-based Collaborative Filtering model.
+- Develop a Hybrid Recommendation Model combining both recommendation approaches.
+- Evaluate recommendation models using ranking metrics.
+- Develop an interactive Streamlit application.
+- Allow users to explore TED Talks, submit ratings, and view personalized recommendations.
+- Test the application and document its implementation, limitations, and usage.
 
 ## Technology Stack
 
 - **Language:** Python
-- **Development environment:** Visual Studio Code and Jupyter Notebook
+- **Development environment:** Visual Studio Code, Jupyter Notebook, and Conda
 - **Data handling:** Pandas, NumPy
 - **Visualization:** Matplotlib, Seaborn
 - **NLP and text processing:** NLTK
 - **Feature extraction:** Scikit-learn (`TfidfVectorizer`)
 - **Similarity measurement:** Scikit-learn (`cosine_similarity`)
+- **Recommendation techniques:** Content-Based Filtering, User-Based Collaborative Filtering, and Hybrid Recommendation
+- **Model persistence:** Joblib
+- **Application development:** Streamlit
 
 The exact installed package versions are maintained in `requirements.txt`.
 
-## Dataset
-
-The project uses the TED Talks dataset collected from Kaggle. The working dataset contains 4,005 talk records.
-
-The following fields were selected for the project:
-
-| Column | Purpose |
-|---|---|
-| `talk_id` | Unique identifier for a TED Talk. |
-| `title` | Talk title, used to identify and display a recommendation. |
-| `speaker_1` | Primary speaker's name. |
-| `duration` | Talk duration; may support future filtering by available time. |
-| `topics` | Topics associated with the talk; useful for content matching. |
-| `url` | Link to the original TED Talk. |
-| `description` | Short description that provides contextual information about the talk. |
-| `transcript` | Talk transcript, providing detailed text for NLP-based comparison. |
-
-The original dataset is kept separately from the processed output. The selected fields and their cleaned counterparts are used during preprocessing.
-
 ## Project Structure
 
-The repository is organized as follows. The `data` directory contains the raw and processed datasets, while the `notebooks` directory contains the notebooks for each project task.
+The repository is organized into directories for datasets, notebooks, saved recommendation model artifacts, and the Streamlit application.
 
 ```text
 TED-TALK-RECOMMENDATION-SYSTEM/
@@ -62,69 +64,193 @@ TED-TALK-RECOMMENDATION-SYSTEM/
 ├── data/
 │   ├── raw/
 │   │   └── ted_talks.csv
-│   └── processed/
-│       ├── ted_talks_eda.csv
-│       ├── ted_talks_quality_checked.csv
-│       └── ted_talks_cleaned.csv
+│   │
+│   ├── processed/
+│   │   ├── ted_talks_eda.csv
+│   │   ├── ted_talks_quality_checked.csv
+│   │   └── ted_talks_cleaned.csv
+│   │
+│   └── interaction/
+│       ├── user_interactions.csv
+│       └── user_item_matrix.csv
 │
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_EDA_data_quality.ipynb
 │   ├── 03_data_cleaning.ipynb
-│   └── 04_tfidf_vectorization.ipynb
+│   ├── 04_tfidf_vectorization.ipynb
+│   ├── 05_content_based_recommendation.ipynb
+│   ├── 06_feature_selection.ipynb
+│   ├── 07_user_interaction_data.ipynb
+│   ├── 08_collaborative_filtering.ipynb
+│   ├── 09_hybrid_recommendation.ipynb
+│   └── 10_model_evaluation.ipynb
+│
+├── models/
+│   ├── content_based/
+│   └── collaborative_filtering/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
 │
 ├── venv/                  # Local Python environment; not required in version control
-├── .vscode/               # Editor configuration, if applicable
-├── .gitignore
-├── requirements.txt
-└── README.md
+└── .vscode/               # Editor configuration, if applicable
 ```
 
-> The processed CSV files are generated during the workflow. If a particular intermediate file is not present in your local checkout, it will be created when its corresponding notebook step is run. Do not commit large generated datasets unless the project repository specifically requires them.
+The `models/` directory contains saved artifacts used by the Streamlit application. The exact files are generated during the corresponding model-development tasks.
 
-## Environment Setup
+> This structure represents the project's intended organization. Verify the actual filenames and directories in your local repository before committing the README. Do not commit the local `venv/` environment or large generated datasets unless repository instructions specifically require them.
 
-The project has been developed on Windows using VS Code, Jupyter Notebook, and a Python 3.11 Conda environment located in the project folder as `venv/`.
+## Project Workflow and Tasks
 
-### 1. Clone or open the repository
+### Task 1 — Environment Setup and TED Talks Dataset Collection
 
-Open the repository folder in VS Code and open a terminal at the repository root.
+## Installation and Environment Setup
 
-### 2. Create and activate the environment
+Follow these steps to set up and run the project locally.
 
-If the environment has not already been created, run:
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/springboardmentor098/TED-TALK-RECOMMENDATION-SYSTEM/tree/Aman_Gupta
+cd TED-TALK-RECOMMENDATION-SYSTEM
+```
+
+### 2. Create a Conda Environment
+
+Create a Python 3.11 environment:
 
 ```bash
 conda create -p venv python=3.11 -y
 ```
 
-Activate it:
+### 3. Activate the Environment
 
 ```bash
 conda activate venv/
 ```
 
-### 3. Install project dependencies
+### 4. Install Dependencies
+
+Install all required project dependencies using the `requirements.txt` file:
 
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-If you are setting up the environment for the first time and `requirements.txt` is not yet available or does not include a required package, install the missing dependency and update the file accordingly.
+### 5. Run the Streamlit Application
 
-### 4. Launch Jupyter Notebook
-
-From the repository root, run:
+From the project's root directory, execute:
 
 ```bash
-python -m jupyter notebook
+python -m streamlit run app.py
 ```
 
-Open the required notebook from the `notebooks/` directory. Ensure that the notebook is using the project's Python 3.11 environment.
+Streamlit will start the application and provide a local URL, usually:
 
-## Project Workflow and Tasks
+```text
+http://localhost:8501
+```
 
-### Task 1 — Environment Setup and TED Talks Dataset Collection
+Open this URL in your browser to access the TED Talks Recommendation System.
+
+### Important Notes
+
+- Use Python 3.11 for the project environment.
+- Ensure the required dataset is available at `data/processed/ted_talks_cleaned.csv`.
+- Ensure the saved model artifacts are present in their respective directories under `models/`.
+- Do not commit your local `venv/` environment to the GitHub repository.
+- The application uses the saved recommendation model artifacts; these must be generated through the corresponding project notebooks or otherwise made available before running the application.
+
+## Technical Documentation
+
+### 1. System Workflow
+
+The recommendation system follows a sequence of data processing, model development, evaluation, and application integration steps.
+
+1. **Data Collection:** Load the TED Talks dataset containing talk titles, speakers, topics, descriptions, transcripts, and other relevant information.
+2. **Exploratory Data Analysis:** Examine the dataset structure, missing values, duplicate records, text characteristics, and topic distribution.
+3. **Data Preprocessing:** Clean and preprocess textual fields to prepare the data for feature extraction.
+4. **Feature Extraction:** Apply TF-IDF vectorization to transform the combined textual information into numerical feature vectors.
+5. **Content-Based Filtering:** Calculate cosine similarity between TED Talks and generate recommendations based on positively rated talks.
+6. **User Interaction Data:** Prepare simulated user ratings and construct a user-item interaction matrix.
+7. **Collaborative Filtering:** Calculate user similarity and predict ratings based on the preferences of similar users.
+8. **Hybrid Recommendation:** Combine normalized Content-Based and Collaborative Filtering scores using a weighted scoring approach.
+9. **Model Evaluation:** Evaluate recommendation performance using ranking metrics such as Precision@K and Recall@K.
+10. **Application Integration:** Load the saved model artifacts into the Streamlit application and display recommendations through an interactive interface.
+
+### 2. Recommendation Approaches
+
+#### Content-Based Filtering
+
+Content-Based Filtering recommends TED Talks by comparing their textual features with talks that a user has positively rated.
+
+- Uses TF-IDF feature vectors.
+- Measures similarity using cosine similarity.
+- Considers positive ratings of 4 or 5 to build the user's preference profile.
+- Uses negative ratings of 1 or 2 as negative feedback.
+- Ignores neutral ratings of 3.
+- Excludes talks that the user has already rated.
+
+#### Collaborative Filtering
+
+User-Based Collaborative Filtering identifies users with similar rating patterns.
+
+- Uses the simulated user-item rating matrix.
+- Calculates user similarity using cosine similarity.
+- Identifies similar users.
+- Predicts ratings using the ratings provided by similar users.
+- Excludes talks already rated by the selected user.
+
+#### Hybrid Recommendation
+
+The Hybrid Recommendation Model combines Content-Based Filtering and Collaborative Filtering.
+
+The default model uses equal weights for both approaches:
+
+\[
+HybridScore = 0.5 \times ContentScore
++ 0.5 \times CFScore
+\]
+
+The component scores are normalized before combining them. If a recommendation appears in only one component's result list, its missing normalized component score is treated as zero.
+
+### 3. Streamlit Application
+
+The Streamlit application provides the user interface for interacting with the recommendation system.
+
+Its main functionalities include:
+
+- Exploring TED Talks based on selected interests.
+- Viewing talk information, including title, speaker, duration, and description.
+- Opening the original TED Talk using its URL.
+- Submitting ratings from 1 to 5.
+- Viewing previously submitted ratings during the current session.
+- Receiving personalized Content-Based recommendations.
+- Exploring Hybrid recommendations using pre-generated simulated user profiles.
+
+**Note:** Visitor ratings are used by the personalized Content-Based recommendation feature. The Hybrid Recommendation demonstration uses the project's simulated user interaction data and is separate from the visitor's submitted ratings.
+
+### 4. Model Artifacts
+
+The application loads previously saved model artifacts using Joblib.
+
+The artifacts are organized into the following directories:
+
+- `models/content_based/` — TF-IDF vectorizer, content feature vectors, and talk metadata.
+- `models/collaborative_filtering/` — user-item matrix, user similarity data, interaction data, and talk metadata.
+
+These artifacts allow the application to use trained or precomputed recommendation components without repeating the complete model-development process every time it starts.
+
+### 5. Limitations
+
+- User interaction data is simulated and does not represent actual TED Talk viewing behavior.
+- The collaborative and hybrid recommendation approaches are demonstrated using a relatively small simulated dataset.
+- Visitor ratings are stored in Streamlit session state and are not permanently saved.
+- The Hybrid Recommendation demonstration does not directly incorporate the current visitor's submitted ratings.
+- Recommendation quality may improve with a larger dataset and real user interaction history.
 
 **Objective:** Prepare the development environment, collect the dataset, and perform an initial inspection before analysis.
 

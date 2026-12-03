@@ -8,3 +8,5 @@ typing-extensions
 nltk
 seaborn
 mlflow
+streamlit
+joblib
