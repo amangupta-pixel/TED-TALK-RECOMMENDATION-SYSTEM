@@ -47,6 +47,7 @@ htmlcov/
 # data/raw/*.csv
 # Ignore the large generated cleaned dataset
 /data/processed/ted_talks_cleaned.csv
+/data/content_based/content_based_df.csv
 
 # Generated model/vectorizer artifacts
 artifacts/

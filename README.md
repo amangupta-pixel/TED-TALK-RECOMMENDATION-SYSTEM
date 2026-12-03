@@ -383,3 +383,272 @@ Implemented a user-based Collaborative Filtering Recommendation Model to generat
 - The implementation demonstrates the working of a basic user-based collaborative filtering system.
 
 **Limitation:** The interaction dataset contains 280 simulated interactions from 20 users across 50 selected TED Talks. Therefore, the recommendation results demonstrate the collaborative filtering workflow for educational purposes and do not establish real-world recommendation accuracy.
+
+### Task-9: Building a Hybrid Recommendation Model
+
+## Objective
+
+The objective of this task is to develop a Hybrid Recommendation
+Model by combining Content-Based Filtering and Collaborative
+Filtering.
+
+The model generates personalized TED Talk recommendations by
+considering both content similarity and user rating patterns.
+
+Weighted scoring is used to combine the recommendations from
+both approaches and produce a final ranked recommendation list.
+
+## Hybrid Recommendation Approach
+
+The hybrid recommendation system combines two recommendation
+techniques:
+
+1. Content-Based Filtering:
+   Recommends TED Talks based on the content of talks previously
+   rated positively by the user.
+
+2. Collaborative Filtering:
+   Recommends TED Talks based on the preferences of users with
+   similar rating patterns.
+
+Both recommendation lists are merged using an outer join.
+Missing normalized scores are assigned zero.
+
+Min-Max Normalization is applied independently to both
+recommendation scores.
+
+The final hybrid score is calculated using:
+
+Hybrid Score = (0.5 × Normalized Content Score)
+             + (0.5 × Normalized Collaborative Score)
+
+## Results and Observations
+
+The hybrid recommendation model was successfully implemented
+and tested using three simulated users: U001, U006, and U011.
+
+Observations:
+
+- The model generated personalized recommendations for all
+  three users.
+- Both recommendation approaches contributed to the final
+  recommendation list.
+- The model successfully combined recommendation scores
+  using equal weights.
+- Duplicate recommendations were merged.
+- Previously interacted TED Talks were excluded.
+- The final recommendations were sorted by hybrid score.
+
+All validation tests passed successfully.
+
+## Limitations
+
+- The interaction dataset contains only 20 simulated users.
+- Only 50 TED Talks are included in the simulated interaction data.
+- The interaction data does not represent real user behaviour.
+- Collaborative Filtering may face cold-start problems for
+  new users.
+- Content-Based Filtering depends on the quality of the
+  available textual features.
+- The hybrid model currently uses fixed recommendation weights
+  of 50% for each approach.
+- Min-Max normalized scores depend on the candidate
+  recommendations generated for each user.
+- Recommendations have not been validated using real user
+  feedback.
+
+## Conclusion
+
+A Hybrid Recommendation Model was successfully developed by
+combining Content-Based Filtering and Collaborative Filtering.
+
+The model uses TF-IDF-based content representations and
+user-user similarity to generate recommendations.
+
+Both recommendation approaches are combined using weighted
+scoring after independent Min-Max normalization.
+
+The hybrid recommendation function was tested with multiple
+simulated users, and all validation tests passed successfully.
+
+This task demonstrates how combining content-based and
+collaborative-filtering techniques can provide a unified
+personalized TED Talk recommendation system.
+
+## Task-10: Model Evaluation and Optimization
+
+### Selected Model: Hybrid Recommendation System (50:50)
+
+The Hybrid Recommendation Model has been selected as the final recommendation approach for the AI Personalized TED Talks Recommendation System.
+
+**Final Configuration:**
+- Content-Based Weight: 0.5 (50%)
+- Collaborative Filtering Weight: 0.5 (50%)
+- Recommendation Input: User ID
+- Final Recommendation Count: Top 5 TED Talks
+
+**Evaluation Summary:**
+
+| Model | Precision@5 | Recall@5 |
+|---|---:|---:|
+| Content-Based | 0.00 | 0.00 |
+| Collaborative Filtering | 0.20 | 1.00 |
+| Hybrid (50:50) | 0.20 | 1.00 |
+
+The hybrid model successfully retrieved the relevant held-out TED Talk in the top five recommendations. The weight experiments also produced the same Precision@5 and Recall@5 for all three tested configurations (30:70, 50:50, and 70:30).
+
+**Justification:**
+
+1. The hybrid approach combines the strengths of content-based and collaborative filtering.
+2. It can use talk content as well as user interaction patterns.
+3. It offers flexibility to adjust recommendation weights.
+4. It provides a suitable foundation for future improvements using real user interactions.
+
+**Final Observation:**
+
+The evaluation was performed using a small held-out sample from simulated interaction data. Therefore, the reported metrics demonstrate the evaluation workflow but should not be considered conclusive evidence of real-world recommendation performance.
+
+The selected 50:50 configuration is the project's balanced default and can be further optimized when a larger real-world interaction dataset becomes available.
+
+## Task 11 – Streamlit UI Development and Model Integration
+
+### Objective
+Develop a user-facing Streamlit application and integrate the completed recommendation models to allow users to explore TED Talks, submit ratings, and receive personalized recommendations.
+
+### 1. Streamlit Application Setup
+- Developed the application using **Streamlit**.
+- Created the main application file `app.py`.
+- Integrated the previously trained recommendation models using saved model artifacts.
+- Used Streamlit caching to load model resources efficiently.
+
+### 2. Home Page Development
+Created an introductory home page containing:
+- Application title and introduction.
+- About the Recommendation System section.
+- Overview of Content-Based Filtering, Collaborative Filtering, and Hybrid Recommendation.
+- Application feature descriptions.
+
+### 3. TED Talks Exploration
+- Loaded the cleaned TED Talks dataset from `data/processed/ted_talks_cleaned.csv`.
+- Provided multiple interest categories, including Science, Technology, Education, Arts & Creativity, Health & Psychology, Environment, Business, Psychology, Communication, and Design.
+- Implemented interest-based filtering using predefined topic mappings.
+- Allowed users to select a TED Talk from the filtered catalogue.
+- Displayed relevant information, including:
+  - TED Talk title
+  - Speaker name
+  - Duration
+  - Description
+  - Link to watch the TED Talk
+
+### 4. User Rating and Feedback Collection
+- Implemented a 1–5 rating system for selected TED Talks.
+- Allowed users to submit new ratings and update previously submitted ratings.
+- Stored visitor ratings temporarily using Streamlit session state.
+- Displayed submitted ratings in a table.
+
+**Rating interpretation:**
+- 1–2: Negative feedback
+- 3: Neutral feedback
+- 4–5: Positive feedback
+
+### 5. Personalized Content-Based Recommendations
+Integrated the saved Content-Based Filtering model developed in Task 6.
+
+The application generates personalized recommendations using the visitor's submitted ratings.
+
+- Positively rated talks (4–5) are used to identify preferred content.
+- Negatively rated talks (1–2) contribute a similarity-based penalty.
+- Neutral ratings (3) are ignored when building the preference profile.
+- Already rated TED Talks are excluded from the recommendation results.
+- The application displays the top five recommendations with titles, speaker names, preference scores, and TED Talk links.
+
+The preference score is a ranking measure based on positive and negative feedback, not a probability.
+
+### 6. Hybrid Recommendation Demo
+Integrated the Content-Based Filtering and Collaborative Filtering models developed in Tasks 6 and 8, respectively, using the Hybrid Recommendation model developed in Task 9.
+
+The hybrid demonstration uses **20 pre-generated simulated user profiles** created during Task 7.
+
+The simulated users represent five interest categories:
+- U001–U004: Science
+- U005–U008: Technology
+- U009–U012: Education
+- U013–U016: Arts & Creativity
+- U017–U020: Health & Psychology
+
+Users can select a simulated profile from the dropdown to explore its hybrid recommendations.
+
+**Hybrid recommendation workflow:**
+1. Retrieve the selected simulated user's historical interactions.
+2. Generate Content-Based recommendations using positively rated talks.
+3. Generate Collaborative Filtering recommendations using similar simulated users.
+4. Normalize the scores from both recommendation approaches independently.
+5. Combine the normalized scores using equal weights.
+6. Display the top five hybrid recommendations.
+
+The hybrid score is calculated as:
+
+\[
+Hybrid\ Score = 0.5 \times Normalized\ Content\ Score
++ 0.5 \times Normalized\ CF\ Score
+\]
+
+The application displays:
+- TED Talk title
+- Speaker name
+- Content Similarity score
+- Collaborative Predicted Rating
+- Hybrid Score
+- Link to watch the recommended TED Talk
+
+If a talk appears in only one recommendation list, its missing component score is treated as zero after normalization.
+
+**Note:** The hybrid demonstration uses simulated user profiles and is separate from the current visitor's submitted ratings. The visitor's personalized recommendations are generated through the Content-Based Filtering workflow.
+
+### 7. Recommendation Score Explanations
+Added explanatory captions to help users understand:
+- How content similarity reflects similarity to previously liked talks.
+- How collaborative predicted ratings are estimated using similar simulated users.
+- How the final hybrid score combines the normalized recommendation scores.
+
+### 8. Input Validation and Error Handling
+Implemented basic handling for:
+- Missing interest selections.
+- No TED Talks matching the selected interests.
+- Missing visitor ratings.
+- Neutral-only ratings.
+- Negative-only ratings without any positive preference.
+- Unavailable dataset files.
+- Invalid simulated user IDs in recommendation functions.
+- Cases where no recommendations are available.
+
+### 9. Application Execution
+
+Activate the Conda environment:
+
+```bash
+conda activate venv/
+```
+
+Run the Streamlit application:
+
+```bash
+python -m streamlit run app.py
+```
+
+The application opens locally in the web browser.
+
+### 10. Outcome
+Successfully developed and tested the Streamlit-based TED Talks Recommendation Application with the following capabilities:
+
+- Interest-based TED Talk discovery.
+- User rating and feedback collection.
+- Personalized Content-Based recommendations.
+- Collaborative Filtering recommendations for simulated users.
+- Hybrid recommendations combining Content-Based and Collaborative Filtering.
+- Interactive recommendation results with relevant TED Talk information.
+
+**Limitations:**
+- The collaborative and hybrid recommendation demonstration uses a pre-generated dataset of 20 simulated users and 50 TED Talks.
+- Visitor ratings are stored temporarily in Streamlit session state and are not permanently saved.
+- The current visitor's ratings are used for personalized Content-Based recommendations; they are not directly used by the simulated-user hybrid demonstration.
