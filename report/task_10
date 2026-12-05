@@ -1,0 +1,21 @@
+ Task 10 – Observations: Model Evaluation and Optimization
+
+1. Successfully evaluated three recommendation approaches: Content-Based Filtering, Collaborative Filtering, and Hybrid Recommendation.
+2. Content-Based Filtering generated recommendations based on similarities between TED Talk titles, descriptions, tags, and transcripts.
+3. Collaborative Filtering generated recommendations using user ratings and interaction patterns.
+4. The Hybrid Recommendation Model combined both approaches to consider content similarity and user preferences.
+5. Precision@5 and Recall@5 were used to evaluate recommendation performance against held-out user interactions.
+6. Different hybrid weight combinations (30:70, 50:50, and 70:30) were tested to identify the most effective configuration.
+7. The F1-score was calculated to balance precision and recall and help select the final hybrid model configuration.
+8. The comparison results helped identify the strengths and weaknesses of individual recommendation models.
+
+Limitations:
+
+- Cold-start problem: New users or new TED Talks may have insufficient information for recommendations.
+- Sparse interaction data: Limited user ratings can reduce collaborative filtering performance.
+- Content dependency: Content-based recommendations may repeatedly suggest similar talks.
+- Recommendation quality depends on the availability and quality of user interaction data.
+
+Conclusion:
+
+The evaluation and optimization process helped compare Content-Based Filtering, Collaborative Filtering, and Hybrid Recommendation. Different hybrid weights were tested, and the final configuration was selected using the evaluation results. The optimized hybrid model provides a combination of content-based and personalized recommendations for the TED Talks Recommendation System.

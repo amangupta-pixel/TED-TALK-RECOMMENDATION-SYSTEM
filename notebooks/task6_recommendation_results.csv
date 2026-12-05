@@ -1,6 +1,101 @@
-Selected Talk,Experiment,Rank,Recommended Talk,Similarity Score
-Al Gore sobre cómo evitar la crisis climática,Experiment 1 - Title Only,1,Al Gore: Una nueva concepción de la crisis climática,0.671
-Al Gore sobre cómo evitar la crisis climática,Experiment 1 - Title Only,2,Al Gore advierte sobre las últimas tendencias climáticas,0.293
-Al Gore sobre cómo evitar la crisis climática,Experiment 1 - Title Only,3,Jill Sobule le canta a Al Gore,0.284
-Al Gore sobre cómo evitar la crisis climática,Experiment 1 - Title Only,4,¿Podemos evitar el fin del mundo?,0.263
-Al Gore sobre cómo evitar la crisis climática,Experiment 1 - Title Only,5,Medicina urgente para la fiebre climática,0.246
+Selected Talk,Experiment,Recommended Talk,Similarity Score
+Al Gore sobre cómo evitar la crisis climática,Experiment 1 - Title,Al Gore: Una nueva concepción de la crisis climática,0.676
+Al Gore sobre cómo evitar la crisis climática,Experiment 1 - Title,Jill Sobule le canta a Al Gore,0.374
+Al Gore sobre cómo evitar la crisis climática,Experiment 1 - Title,Al Gore advierte sobre las últimas tendencias climáticas,0.372
+Al Gore sobre cómo evitar la crisis climática,Experiment 1 - Title,John Gerzema: El consumidor después de la crisis,0.245
+Al Gore sobre cómo evitar la crisis climática,Experiment 1 - Title,Cómo desenterramos al Spinosaurus,0.245
+Al Gore sobre cómo evitar la crisis climática,Experiment 2 - Title + Tags,Al Gore: Una nueva concepción de la crisis climática,0.496
+Al Gore sobre cómo evitar la crisis climática,Experiment 2 - Title + Tags,Al Gore advierte sobre las últimas tendencias climáticas,0.342
+Al Gore sobre cómo evitar la crisis climática,Experiment 2 - Title + Tags,Paul Gilding: La Tierra está llena,0.261
+Al Gore sobre cómo evitar la crisis climática,Experiment 2 - Title + Tags,Combustible de plantas para impulsar un jet.,0.25
+Al Gore sobre cómo evitar la crisis climática,Experiment 2 - Title + Tags,Larry Burns sobre el futuro de los coches,0.245
+Al Gore sobre cómo evitar la crisis climática,Experiment 3 - Title + Description + Tags,Al Gore: Una nueva concepción de la crisis climática,0.434
+Al Gore sobre cómo evitar la crisis climática,Experiment 3 - Title + Description + Tags,Al Gore advierte sobre las últimas tendencias climáticas,0.339
+Al Gore sobre cómo evitar la crisis climática,Experiment 3 - Title + Description + Tags,Razones para el optimismo en el cambio climático,0.256
+Al Gore sobre cómo evitar la crisis climática,Experiment 3 - Title + Description + Tags,Jill Sobule le canta a Al Gore,0.251
+Al Gore sobre cómo evitar la crisis climática,Experiment 3 - Title + Description + Tags,Cómo el empoderar a mujeres y niñas puede ayudar a detener el calentamiento global,0.25
+Al Gore sobre cómo evitar la crisis climática,Experiment 4 - All Features,Cómo podemos cambiar el rumbo del clima,0.626
+Al Gore sobre cómo evitar la crisis climática,Experiment 4 - All Features,La convocatoria a la acción de Bono por África,0.617
+Al Gore sobre cómo evitar la crisis climática,Experiment 4 - All Features,Al Gore: Una nueva concepción de la crisis climática,0.609
+Al Gore sobre cómo evitar la crisis climática,Experiment 4 - All Features,Nomi Klein: Adictos al riesgo,0.603
+Al Gore sobre cómo evitar la crisis climática,Experiment 4 - All Features,Dan Gilbert en nuestras expectativas erróneas,0.602
+"David Pogue dice ""La Simplicidad Vende""",Experiment 1 - Title,David Pogue habla sobre la guerra de la música,0.396
+"David Pogue dice ""La Simplicidad Vende""",Experiment 1 - Title,David Pogue muestra entretenidos trucos para los teléfonos,0.315
+"David Pogue dice ""La Simplicidad Vende""",Experiment 1 - Title,Eric Berlow: cómo pasar de la complejidad a la simplicidad,0.305
+"David Pogue dice ""La Simplicidad Vende""",Experiment 1 - Title,David Pogue: los 10 mejores trucos tecnológicos para ahorrar tiempo,0.303
+"David Pogue dice ""La Simplicidad Vende""",Experiment 1 - Title,John Maeda acerca de la Simplicidad,0.302
+"David Pogue dice ""La Simplicidad Vende""",Experiment 2 - Title + Tags,John Maeda acerca de la Simplicidad,0.261
+"David Pogue dice ""La Simplicidad Vende""",Experiment 2 - Title + Tags,David Pogue habla sobre la guerra de la música,0.257
+"David Pogue dice ""La Simplicidad Vende""",Experiment 2 - Title + Tags,Anand Agarawala nos muestra su escritorio BumpTop,0.244
+"David Pogue dice ""La Simplicidad Vende""",Experiment 2 - Title + Tags,Eric Berlow: cómo pasar de la complejidad a la simplicidad,0.227
+"David Pogue dice ""La Simplicidad Vende""",Experiment 2 - Title + Tags,Tan Le: Una diadema que lee nuestras ondas cerebrales,0.226
+"David Pogue dice ""La Simplicidad Vende""",Experiment 3 - Title + Description + Tags,David Pogue habla sobre la guerra de la música,0.509
+"David Pogue dice ""La Simplicidad Vende""",Experiment 3 - Title + Description + Tags,David Pogue muestra entretenidos trucos para los teléfonos,0.437
+"David Pogue dice ""La Simplicidad Vende""",Experiment 3 - Title + Description + Tags,David Pogue: los 10 mejores trucos tecnológicos para ahorrar tiempo,0.361
+"David Pogue dice ""La Simplicidad Vende""",Experiment 3 - Title + Description + Tags,David Brooks: el animal social,0.213
+"David Pogue dice ""La Simplicidad Vende""",Experiment 3 - Title + Description + Tags,David Kelley habla sobre el Diseño Centrado en las Personas,0.162
+"David Pogue dice ""La Simplicidad Vende""",Experiment 4 - All Features,Diseño y descubrimiento,0.647
+"David Pogue dice ""La Simplicidad Vende""",Experiment 4 - All Features,Emily Levine: la teoría del todo de una timadora,0.642
+"David Pogue dice ""La Simplicidad Vende""",Experiment 4 - All Features,Dan Gilbert en nuestras expectativas erróneas,0.627
+"David Pogue dice ""La Simplicidad Vende""",Experiment 4 - All Features,David Pogue muestra entretenidos trucos para los teléfonos,0.625
+"David Pogue dice ""La Simplicidad Vende""",Experiment 4 - All Features,"Nacionalismo vs. globalismo, la nueva división política",0.621
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 1 - Title,Majora Carter: 3 historias de eco-activismo local,0.388
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 1 - Title,Mark Roth: Animación suspendida al alcance de la mano,0.241
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 1 - Title,Un breve recorrido por los últimos cuatro mil millones de años (sin incluir los dinosaurios),0.164
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 1 - Title,John Francis camina por la Tierra,0.142
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 1 - Title,Pasión por la compasión,0.132
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 2 - Title + Tags,Majora Carter: 3 historias de eco-activismo local,0.314
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 2 - Title + Tags,Bill Strickland realiza el  cambio con una presentación de diapositivas,0.245
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 2 - Title + Tags,Amory Lovins y el jaque mate al petróleo,0.229
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 2 - Title + Tags,"""Rome Antics"" - ""Un Vuelo por Roma"" - de David Macaulay",0.164
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 2 - Title + Tags,Mark Roth: Animación suspendida al alcance de la mano,0.155
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 3 - Title + Description + Tags,Amory Lovins y el jaque mate al petróleo,0.204
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 3 - Title + Description + Tags,Majora Carter: 3 historias de eco-activismo local,0.191
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 3 - Title + Description + Tags,Caroline Casey: Mirando los límites del pasado,0.141
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 3 - Title + Description + Tags,Bill Strickland realiza el  cambio con una presentación de diapositivas,0.139
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 3 - Title + Description + Tags,Michael Moschen hace malabares con ritmo y movimiento,0.134
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 4 - All Features,Majora Carter: 3 historias de eco-activismo local,0.649
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 4 - All Features,Wade Davis visita culturas en peligro,0.647
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 4 - All Features,Dan Gilbert en nuestras expectativas erróneas,0.623
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 4 - All Features,Nomi Klein: Adictos al riesgo,0.623
+Un recorrido por la renovación urbana de la mano de Majora Carter.,Experiment 4 - All Features,"Nacionalismo vs. globalismo, la nueva división política",0.623
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 1 - Title,Larry Lessig dice que la ley está ahogando la creatividad,0.325
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 1 - Title,Sir Ken Robinson: ¡A iniciar la revolución del aprendizaje!,0.314
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 1 - Title,¿Cómo gestionar la creatividad colectiva?,0.29
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 1 - Title,Ken Robinson: Cómo escapar del valle de la muerte de la educación,0.267
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 1 - Title,La creatividad construye naciones,0.263
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 2 - Title + Tags,Sir Ken Robinson: ¡A iniciar la revolución del aprendizaje!,0.315
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 2 - Title + Tags,Maneras creativas para que los niños prosperen en la escuela,0.264
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 2 - Title + Tags,Ken Robinson: Cómo escapar del valle de la muerte de la educación,0.258
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 2 - Title + Tags,Larry Lessig dice que la ley está ahogando la creatividad,0.237
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 2 - Title + Tags,Geoff Mulgan: una breve presentación de las Escuelas Studio.,0.229
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 3 - Title + Description + Tags,Sir Ken Robinson: ¡A iniciar la revolución del aprendizaje!,0.407
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 3 - Title + Description + Tags,Ken Robinson: Cómo escapar del valle de la muerte de la educación,0.301
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 3 - Title + Description + Tags,Elizabeth Gilbert sobre darle alas a la creatividad,0.172
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 3 - Title + Description + Tags,"¿Por qué se considera a Aristófanes ""el padre de la comedia""? - Mark Robinson",0.165
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 3 - Title + Description + Tags,¿Cómo gestionar la creatividad colectiva?,0.164
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 4 - All Features,Sir Ken Robinson: ¡A iniciar la revolución del aprendizaje!,0.688
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 4 - All Features,"Nacionalismo vs. globalismo, la nueva división política",0.681
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 4 - All Features,Ken Robinson: Cómo escapar del valle de la muerte de la educación,0.679
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 4 - All Features,El Personaje Norteamericano según Anna Deveare Smith,0.67
+Ken Robinson dice que las escuelas matan la creatividad,Experiment 4 - All Features,Bryan Stevenson: Tenemos que hablar de una injusticia,0.667
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 1 - Title,Hans Rosling y la lavadora mágica,0.385
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 1 - Title,Anand Agarawala nos muestra su escritorio BumpTop,0.332
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 1 - Title,Hans Rosling: Las religiones y los bebés,0.303
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 1 - Title,Hans Rosling sobre el HIV: Nuevos datos y asombrosos gráficos,0.277
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 1 - Title,Hans Rosling: El ascenso de Asia - Cómo y Cuándo,0.262
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 2 - Title + Tags,Hans Rosling revela nuevas ideas acerca de la pobreza,0.47
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 2 - Title + Tags,Hans Rosling: Dejen que mi conjunto de datos cambie su mentalidad.,0.374
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 2 - Title + Tags,Hans Rosling: ¿las buenas noticias de la década?,0.315
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 2 - Title + Tags,Hans Rosling: El ascenso de Asia - Cómo y Cuándo,0.29
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 2 - Title + Tags,Como no ser un ignorante del mundo,0.271
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 3 - Title + Description + Tags,Hans Rosling: Dejen que mi conjunto de datos cambie su mentalidad.,0.402
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 3 - Title + Description + Tags,Hans Rosling revela nuevas ideas acerca de la pobreza,0.391
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 3 - Title + Description + Tags,Hans Rosling: El ascenso de Asia - Cómo y Cuándo,0.293
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 3 - Title + Description + Tags,Hans Rosling y la lavadora mágica,0.287
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 3 - Title + Description + Tags,Hans Rosling: ¿las buenas noticias de la década?,0.273
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 4 - All Features,Hans Rosling: Dejen que mi conjunto de datos cambie su mentalidad.,0.712
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 4 - All Features,Hans Rosling revela nuevas ideas acerca de la pobreza,0.664
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 4 - All Features,¿Qué país hace el mayor bien al mundo?,0.591
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 4 - All Features,Hans Rosling: Las religiones y los bebés,0.588
+Hans Rosling nos muestra las mejores estadísticas que hayamos visto,Experiment 4 - All Features,Como no ser un ignorante del mundo,0.585
