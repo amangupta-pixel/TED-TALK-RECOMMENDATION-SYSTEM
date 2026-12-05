@@ -1,4 +1,4 @@
-Task 8 – Building a Collaborative Filtering Recommendation Model
+**Task 8 – Building a Collaborative Filtering Recommendation Model**
 
 
 The user interaction dataset was loaded successfully using Pandas. It contains user IDs, TED Talk IDs, and ratings. The interaction data used in this implementation is simulated data prepared in Task 7.
