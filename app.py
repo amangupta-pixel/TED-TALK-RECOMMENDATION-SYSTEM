@@ -1,3 +1,5 @@
+import os
+import urllib.request
 import ast
 import joblib
 import pandas as pd
@@ -595,11 +597,85 @@ else:
 # LOAD TED TALKS DATASET
 # --------------------------------------------------
 
+DATASET_PATH = "data/processed/ted_talks_cleaned.csv"
+
+DATASET_URL = (
+    "https://github.com/springboardmentor098/"
+    "TED-TALK-RECOMMENDATION-SYSTEM/releases/download/"
+    "dataset-v1.0/ted_talks_cleaned.csv"
+)
+
+EXPECTED_SHA256 = (
+    "427eedb6df6591b3ae61a1ce7b988e36"
+    "f680cd7823b31eafcc24fd68725fd2bd"
+)
+
+def ensure_dataset_available():
+
+    # Create the required directory if it does not exist
+    os.makedirs(
+        os.path.dirname(DATASET_PATH),
+        exist_ok=True
+    )
+
+    # Download only when the dataset is missing or empty
+    if (
+        not os.path.exists(DATASET_PATH)
+        or os.path.getsize(DATASET_PATH) == 0
+    ):
+
+        temp_path = DATASET_PATH + ".download"
+
+        try:
+
+            with st.spinner(
+                "Downloading TED Talks dataset... Please wait."
+            ):
+
+                urllib.request.urlretrieve(
+                    DATASET_URL,
+                    temp_path
+                )
+
+            # Verify downloaded dataset using SHA-256
+            import hashlib
+
+            sha256 = hashlib.sha256()
+
+            with open(temp_path, "rb") as file:
+
+                for chunk in iter(
+                    lambda: file.read(1024 * 1024),
+                    b""
+                ):
+                    sha256.update(chunk)
+
+            if sha256.hexdigest() != EXPECTED_SHA256:
+
+                raise ValueError(
+                    "Dataset integrity verification failed."
+                )
+
+            # Move verified file to the expected location
+            os.replace(
+                temp_path,
+                DATASET_PATH
+            )
+
+        except Exception:
+
+            if os.path.exists(temp_path):
+                os.remove(temp_path)
+
+            raise
+
 
 @st.cache_data
 def load_ted_data():
 
-    df = pd.read_csv("data/processed/ted_talks_cleaned.csv")
+    ensure_dataset_available()
+
+    df = pd.read_csv(DATASET_PATH)
 
     # Correct common UTF-8 text encoding issues
     def fix_encoding(text):
