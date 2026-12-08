@@ -34,7 +34,6 @@ desktop.ini
 htmlcov/
 
 # Model artifacts (can be large)
-*.pkl
 *.joblib
 *.h5
 *.keras
