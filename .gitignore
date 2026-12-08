@@ -50,4 +50,3 @@ htmlcov/
 
 # Generated model/vectorizer artifacts
 artifacts/
-models/
