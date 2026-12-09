@@ -16,6 +16,37 @@ st.set_page_config(
 )
 
 # --------------------------------------------------
+# Load Custom CSS
+# --------------------------------------------------
+
+def load_custom_css():
+    with open("assets/style.css", encoding="utf-8") as css_file:
+        st.markdown(
+            f"<style>{css_file.read()}</style>",
+            unsafe_allow_html=True
+        )
+
+load_custom_css()
+
+# --------------------------------------------------
+# REUSABLE UI COMPONENTS
+# --------------------------------------------------
+
+def render_section_heading(icon, title, subtitle):
+    section_html = f"""
+    <div class="section-heading">
+        <div class="section-icon">{icon}</div>
+
+        <div class="section-heading-content">
+            <h2 class="section-title">{title}</h2>
+            <p class="section-subtitle">{subtitle}</p>
+        </div>
+    </div>
+    """
+
+    st.html(section_html)
+
+# --------------------------------------------------
 # LOAD SAVED RECOMMENDATION MODEL ARTIFACTS
 # --------------------------------------------------
 
@@ -437,27 +468,82 @@ def hybrid_recommend(user_id, top_n=5, content_weight=0.5):
         ]
     ].head(top_n).reset_index(drop=True)
 
-# Application header
-st.title("🎙️ AI Personalized TED Talks Recommendation System")
 
-st.subheader("Discover ideas worth spreading!")
+# --------------------------------------------------
+# MODERN APPLICATION HERO SECTION
+# --------------------------------------------------
 
-st.write(
-    """
-    Welcome to the AI Personalized TED Talks Recommendation System.
+hero_html = """
+<div class="hero-section">
+    <div class="hero-eyebrow">
+        🎙️ TED DISCOVER
+    </div>
 
-    This application helps you discover TED Talks based on your interests,
-    preferences, and viewing history.
+    <h1 class="hero-title">
+        Discover Ideas.<br>
+        Explore New Perspectives.
+    </h1>
 
-    Using Machine Learning recommendation techniques, the system provides
-    personalized TED Talk suggestions to make discovering new ideas easier.
-    """
-)
+    <p class="hero-description">
+        Your personal gateway to inspiring TED Talks.
+        Explore topics you love, share your preferences,
+        and discover ideas recommended through machine learning.
+    </p>
+
+    <div class="hero-highlights">
+        <div class="hero-highlight">📚 4,000+ TED Talks</div>
+        <div class="hero-highlight">🤖 AI-Powered Discovery</div>
+        <div class="hero-highlight">🎯 Personalised Suggestions</div>
+    </div>
+</div>
+"""
+
+st.html(hero_html)
+
+# --------------------------------------------------
+# APPLICATION STATISTICS CARDS
+# --------------------------------------------------
+
+stats_html = """
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div class="stat-value">4,005+</div>
+        <div class="stat-label">TED Talks Available</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🧠</div>
+        <div class="stat-value">3</div>
+        <div class="stat-label">Recommendation Methods</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-value">50 / 50</div>
+        <div class="stat-label">Hybrid Model Weighting</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-value">Personal</div>
+        <div class="stat-label">Tailored Talk Discovery</div>
+    </div>
+
+</div>
+"""
+
+st.html(stats_html)
 
 st.divider()
 
 # About the application
-st.header("About the Recommendation System")
+render_section_heading(
+    "🧠",
+    "About the Recommendation System",
+    "Understand how machine learning helps you discover relevant TED Talks."
+)
 
 st.write(
     """
@@ -481,7 +567,11 @@ st.write(
 st.divider()
 
 # Features
-st.header("Application Features")
+render_section_heading(
+    "✨",
+    "Application Features",
+    "Explore the key capabilities that make TED Talk discovery smarter and more personalised."
+)
 
 col1, col2, col3 = st.columns(3)
 
@@ -502,16 +592,15 @@ with col3:
 
 st.divider()
 
-st.caption("Developed as an Infosys Springboard project.")
-
-
 # --------------------------------------------------
 # USER INTEREST SELECTION
 # --------------------------------------------------
 
-st.divider()
-
-st.header("🎯 Select Your Interests")
+render_section_heading(
+    "🎯",
+    "Choose Your Interests",
+    "Select the topics you enjoy to receive more relevant and personalised TED Talk recommendations."
+)
 
 st.write(
     "Choose the topics you are interested in "
@@ -711,7 +800,11 @@ def load_ted_data():
 
 st.divider()
 
-st.header("🔍 Explore TED Talks")
+render_section_heading(
+    "📚",
+    "Explore TED Talks",
+    "Browse talks from the dataset, explore their details, and rate the talks you discover."
+)
 
 ted_df = pd.DataFrame(
     columns=["talk_id", "url", "speaker_1"]
@@ -770,92 +863,116 @@ try:
                 ].iloc[0]
 
                 st.divider()
-
-                st.subheader(selected_talk["title"])
-
-                st.write(
-                    f"**Speaker:** {selected_talk['speaker_1']}"
-                )
+                                
+                # ------------------------------------------
+                # SELECTED TED TALK DETAILS CARD
+                # ------------------------------------------
 
                 duration_minutes = selected_talk["duration"] / 60
 
-                st.write(
-                    f"**Duration:** {duration_minutes:.2f} minutes"
-                )
+                with st.container(border=True):
 
-                st.write("**Description:**")
+                    st.markdown("#### 🎙️ Selected TED Talk")
 
-                st.write(selected_talk["description"])
-
-                if pd.notna(selected_talk["url"]):
-                    st.link_button(
-                        "Watch TED Talk",
-                        selected_talk["url"]
+                    st.markdown(
+                        f"### {selected_talk['title']}"
                     )
 
+                    # Talk metadata
+                    speaker_col, duration_col = st.columns(2)
+
+                    with speaker_col:
+                        st.caption("🎤 SPEAKER")
+                        st.markdown(f"**{selected_talk['speaker_1']}**")
+
+                    with duration_col:
+                        st.caption("⏱️ DURATION")
+                        st.markdown(f"**{duration_minutes:.2f} minutes**")
+
+                    st.divider()
+
+                    st.markdown("**About this talk**")
+
+                    st.write(selected_talk["description"])
+
+                    if pd.notna(selected_talk["url"]):
+                        st.link_button(
+                            "▶ Watch TED Talk",
+                            selected_talk["url"],
+                            use_container_width=True
+                        )
+
+                
                 # ------------------------------------------
                 # RATE THE SELECTED TED TALK
                 # ------------------------------------------
 
                 st.divider()
 
-                st.header("⭐ Rate This TED Talk")
+                # ------------------------------------------
+                # RATING INTERFACE CARD
+                # ------------------------------------------
 
-                st.write(
-                    "How interested are you in this particular TED Talk?"
-                )
+                with st.container(border=True):
 
-                rating_value = st.slider(
-                    "Your Rating:",
-                    min_value=1,
-                    max_value=5,
-                    value=3,
-                    help="1 = Not Interested, 5 = Highly Interested",
-                    key=f"rating_{selected_talk['talk_id']}"
-                )
+                    st.markdown("#### ⭐ Rate This TED Talk")
 
-                if st.button(
-                    "Submit Rating",
-                    key=f"submit_{selected_talk['talk_id']}"
-                ):
-
-                    if "user_ratings" not in st.session_state:
-                        st.session_state.user_ratings = []
-
-                    talk_id = selected_talk["talk_id"]
-
-                    # Check whether this talk has already been rated
-                    existing_rating = next(
-                        (
-                            item for item in st.session_state.user_ratings
-                            if item["talk_id"] == talk_id
-                        ),
-                        None
+                    st.write(
+                        "How interested are you in this particular TED Talk?"
                     )
 
-                    if existing_rating:
+                    rating_value = st.slider(
+                        "Your Rating:",
+                        min_value=1,
+                        max_value=5,
+                        value=3,
+                        help="1 = Not Interested, 5 = Highly Interested",
+                        key=f"rating_{selected_talk['talk_id']}"
+                    )
 
-                        # Update the existing rating
-                        existing_rating["rating"] = rating_value
+                    if st.button(
+                        "Submit Rating",
+                        key=f"submit_{selected_talk['talk_id']}"
+                    ):
 
-                        st.success(
-                            f"Your rating for '{selected_title}' "
-                            f"has been updated to {rating_value}/5!"
+                        if "user_ratings" not in st.session_state:
+                            st.session_state.user_ratings = []
+
+                        talk_id = selected_talk["talk_id"]
+
+                        # Check whether this talk has already been rated
+                        existing_rating = next(
+                            (
+                                item for item in st.session_state.user_ratings
+                                if item["talk_id"] == talk_id
+                            ),
+                            None
                         )
 
-                    else:
+                        if existing_rating:
 
-                        # Store a new rating
-                        st.session_state.user_ratings.append({
-                            "talk_id": talk_id,
-                            "talk_title": selected_title,
-                            "rating": rating_value
-                        })
+                            # Update the existing rating
+                            existing_rating["rating"] = rating_value
 
-                        st.success(
-                            f"Your rating of {rating_value}/5 "
-                            f"for '{selected_title}' has been recorded!"
-                        )
+                            st.success(
+                                f"Your rating for '{selected_title}' "
+                                f"has been updated to {rating_value}/5!"
+                            )
+
+                        else:
+
+                            # Store a new rating
+                            st.session_state.user_ratings.append({
+                                "talk_id": talk_id,
+                                "talk_title": selected_title,
+                                "rating": rating_value
+                            })
+
+                            st.success(
+                                f"Your rating of {rating_value}/5 "
+                                f"for '{selected_title}' has been recorded!"
+                            )
+
 
         else:
 
@@ -883,7 +1000,6 @@ except Exception as e:
 
     st.error(f"An error occurred: {e}")
 
-
 # --------------------------------------------------
 # DISPLAY SUBMITTED RATINGS
 # --------------------------------------------------
@@ -903,12 +1019,14 @@ if st.session_state.get("user_ratings"):
         st.session_state.user_ratings
     )
 
-    st.dataframe(
-        ratings_df,
-        use_container_width=True,
-        hide_index=True
-    )
+    
+    for _, row in ratings_df.iterrows():
 
+        with st.container(border=True):
+
+            st.markdown(f"**{row['talk_title']}**")
+
+            st.caption(f"⭐ Your Rating: {row['rating']} / 5")
 
 # --------------------------------------------------
 # PERSONALIZED RECOMMENDATIONS DISPLAY
@@ -916,7 +1034,11 @@ if st.session_state.get("user_ratings"):
 
 st.divider()
 
-st.subheader("🤖 Your Personalized TED Talks Recommendations")
+render_section_heading(
+    "🤖",
+    "Your Personalized Recommendations",
+    "Discover TED Talks selected according to your interests and submitted ratings."
+)
 
 
 if "user_ratings" in st.session_state and st.session_state.user_ratings:
@@ -964,31 +1086,42 @@ if "user_ratings" in st.session_state and st.session_state.user_ratings:
             "Here are your personalized TED Talk recommendations!"
         )
 
+        
         for _, row in recommendations.iterrows():
 
-            st.markdown(f"### {row['title']}")
+            with st.container(border=True):
 
-            st.write(f"**Speaker:** {row['speaker_1']}")
+                st.markdown(f"### 🎙️ {row['title']}")
 
-            st.write(
-                f"**Preference Score:** "
-                f"{row['preference_score']:.4f}"
-            )
+                # Talk metadata
+                speaker_col, score_col = st.columns(2)
 
-            st.caption(
-            "This is a ranking score based on similarity to your positively "
-            "rated talks, reduced by similarity to your negatively rated talks. "
-            "A higher score indicates a stronger match; it is not a probability."
-            )
+                with speaker_col:
+                    st.caption("🎤 SPEAKER")
+                    st.markdown(f"**{row['speaker_1']}**")
 
-            talk_url = ted_df.loc[
-            ted_df["talk_id"] == row["talk_id"], "url"
-            ]
+                with score_col:
+                    st.caption("⭐ PREFERENCE SCORE")
+                    st.markdown(
+                        f"**{row['preference_score']:.4f}**"
+                    )
 
-            if not talk_url.empty:
-                st.markdown(
-                    f"[Watch TED Talk]({talk_url.iloc[0]})"
+                st.caption(
+                    "This is a ranking score based on similarity to your positively "
+                    "rated talks, reduced by similarity to your negatively rated talks. "
+                    "A higher score indicates a stronger match; it is not a probability."
                 )
+
+                talk_url = ted_df.loc[
+                    ted_df["talk_id"] == row["talk_id"], "url"
+                ]
+
+                if not talk_url.empty:
+                    st.link_button(
+                        "▶ Watch TED Talk",
+                        talk_url.iloc[0],
+                        use_container_width=True
+                    )
 
             st.divider()
 
@@ -998,14 +1131,16 @@ else:
         "recommendations."
     )
 
-
-
 # --------------------------------------------------
 # Hybrid Recommendation Demo (Simulated Users)
 # --------------------------------------------------
 
 st.divider()
-st.subheader("🔀 Hybrid Recommendation Demo")
+render_section_heading(
+    "⚡",
+    "Hybrid Recommendation Demo",
+    "Explore how content-based and collaborative filtering work together to generate recommendations."
+)
 
 st.write(
     "Explore recommendations generated by combining "
@@ -1044,59 +1179,81 @@ if selected_demo_user:
             f"Top 5 hybrid recommendations for {selected_demo_user}"
         )
 
+        
         for index, talk in demo_recommendations.iterrows():
 
-            st.markdown(f"### {index + 1}. {talk['title']}")
-
-            matching_talk = ted_df[
-                ted_df["talk_id"] == talk["talk_id"]
-            ]
-
-            if not matching_talk.empty:
-
-                talk_details = matching_talk.iloc[0]
-
-                st.write(f"**Speaker:** {talk_details['speaker_1']}")
+            with st.container(border=True):
 
                 st.markdown(
-                    f"[Watch TED Talk]({talk_details['url']})"
+                    f"### {index + 1}. 🎙️ {talk['title']}"
                 )
 
-            if pd.notna(talk["content_score"]):
-                st.write(
-                    f"**Content Similarity:** "
-                    f"{talk['content_score']:.4f}"
+                matching_talk = ted_df[
+                    ted_df["talk_id"] == talk["talk_id"]
+                ]
+
+                if not matching_talk.empty:
+
+                    talk_details = matching_talk.iloc[0]
+
+                    st.caption("🎤 SPEAKER")
+                    st.markdown(f"**{talk_details['speaker_1']}**")
+
+                    if pd.notna(talk_details["url"]):
+                        st.link_button(
+                            "▶ Watch TED Talk",
+                            talk_details["url"],
+                            use_container_width=True
+                        )
+
+                st.divider()
+
+                # Content-Based Filtering Score
+                st.markdown("**🧠 Content Similarity**")
+
+                if pd.notna(talk["content_score"]):
+
+                    st.markdown(
+                        f"**{talk['content_score']:.4f}**"
+                    )
+
+                    st.caption(
+                        "Measures how closely this talk matches the selected user's "
+                        "previously liked talks based on their content."
+                    )
+
+                else:
+                    st.write("Not available")
+
+                # Collaborative Filtering Score
+                st.markdown("**👥 Collaborative Predicted Rating**")
+
+                if pd.notna(talk["predicted_rating"]):
+
+                    st.markdown(
+                        f"**{talk['predicted_rating']:.4f}**"
+                    )
+
+                    st.caption(
+                        "Estimated rating based on the preferences of similar simulated users."
+                    )
+
+                else:
+                    st.write("Not available")
+
+                st.divider()
+
+                # Final Hybrid Score
+                st.markdown("**⚡ Hybrid Score**")
+
+                st.markdown(
+                    f"### {talk['hybrid_score']:.4f}"
                 )
 
                 st.caption(
-                "Measures how closely this talk matches the selected user's "
-                "previously liked talks based on their content."
+                    "Final ranking score calculated by combining normalized "
+                    "content-based and collaborative filtering scores with equal weights."
                 )
-            else:
-                st.write("**Content Similarity:** Not available")
-
-            if pd.notna(talk["predicted_rating"]):
-                st.write(
-                    f"**Collaborative Predicted Rating:** "
-                    f"{talk['predicted_rating']:.4f}"
-                )
-
-                st.caption(
-                "Estimated rating based on the preferences of similar simulated users."
-                )
-            else:
-                st.write("**Collaborative Predicted Rating:** Not available")
-
-            st.write(
-                f"**Hybrid Score:** {talk['hybrid_score']:.4f}"
-            )
-
-            st.caption(
-            "Final ranking score calculated by combining normalized "
-            "content-based and collaborative filtering scores with equal weights."
-            )
-
-            st.divider()
 
 else:
     st.info(
