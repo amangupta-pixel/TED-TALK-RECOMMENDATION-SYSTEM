@@ -778,3 +778,104 @@ Successfully developed and tested the Streamlit-based TED Talks Recommendation A
 - The collaborative and hybrid recommendation demonstration uses a pre-generated dataset of 20 simulated users and 50 TED Talks.
 - Visitor ratings are stored temporarily in Streamlit session state and are not permanently saved.
 - The current visitor's ratings are used for personalized Content-Based recommendations; they are not directly used by the simulated-user hybrid demonstration.
+
+ 
+
+## Task 12 – UI Enhancement, Responsive Design, and Public Deployment
+
+### Objective
+
+Improve the visual presentation, usability, and responsiveness of the Streamlit application and deploy the updated version publicly using Streamlit Community Cloud.
+
+### 1. UI Design and Styling Enhancements
+
+Enhanced the application's interface to provide a cleaner, more structured, and visually consistent user experience.
+
+**Changes implemented:**
+
+- Developed a custom stylesheet using `assets/style.css`.
+- Integrated custom CSS into the Streamlit application.
+- Implemented a full-width page layout to utilize available screen space.
+- Added a visually enhanced hero section with introductory content.
+- Developed modern statistics cards to display important project information.
+- Created a reusable section-heading component for consistent page structure.
+- Improved the appearance of buttons, input fields, cards, and other interface elements.
+- Preserved Streamlit's System, Light, and Dark theme switching functionality.
+
+### 2. TED Talk Display and Rating Interface
+
+Improved the presentation of selected TED Talks and recommendation results.
+
+- Developed structured TED Talk detail cards displaying titles, speaker names, durations, and descriptions.
+- Added prominent TED Talk viewing links.
+- Improved the rating interface with a dedicated rating card.
+- Enhanced personalized recommendation cards to display talk information and preference scores.
+- Improved Hybrid Recommendation cards to display Content Similarity, Collaborative Predicted Rating, and Hybrid Score.
+- Added compact cards for displaying submitted ratings, improving readability on smaller screens.
+
+### 3. Responsive Design Optimization
+
+Optimized the application layout for different screen sizes.
+
+**Responsive improvements include:**
+
+- Adjusted page spacing and horizontal padding for smaller screens.
+- Optimized statistics cards for desktop, tablet, and mobile layouts.
+- Improved hero-section spacing and content wrapping.
+- Ensured section headings and content remain readable on mobile devices.
+- Improved TED Talk detail and rating interfaces for smaller screens.
+- Replaced the submitted-ratings dataframe display with compact rating cards to keep both talk titles and ratings visible on mobile screens.
+
+**Responsive testing:**
+
+The application was tested using the following viewport widths:
+
+| Layout | Screen Width |
+|---|---:|
+| Mobile | 390px |
+| Tablet | 768px |
+| Laptop | 1366px |
+| Desktop | 1920px |
+
+The responsive layout was checked for content alignment, text readability, component spacing, and unwanted horizontal scrolling.
+
+### 4. Public Deployment Using Streamlit Community Cloud
+
+Successfully deployed the updated Streamlit application using Streamlit Community Cloud.
+
+**Deployment details:**
+
+- **GitHub Repository:** [TED-TALK-RECOMMENDATION-SYSTEM](https://github.com/springboardmentor098/TED-TALK-RECOMMENDATION-SYSTEM)
+- **Development Branch:** `Aman_Gupta`
+- **Application Framework:** Streamlit
+- **Deployment Platform:** Streamlit Community Cloud
+- **Public Application:** [AI Personalized TED Talks Recommendation System](https://ted-talks-personalized-recommender.streamlit.app/)
+
+### 5. Deployment Workflow
+
+The following steps were completed to publish the updated application:
+
+1. Saved and verified all local application changes.
+2. Committed and pushed the updated project to the `Aman_Gupta` branch.
+3. Updated the forked repository from its upstream repository to synchronize the latest changes.
+4. Pushed the synchronized branch using GitHub Desktop.
+5. Restarted the existing Streamlit application.
+6. Refreshed the public application URL and verified that the latest UI changes were visible.
+
+### 6. Final Outcome
+
+Successfully enhanced and deployed the AI Personalized TED Talks Recommendation System with an improved user interface and responsive layout.
+
+The publicly accessible application provides:
+
+- Interest-based TED Talk discovery.
+- Interactive rating submission and session-based rating management.
+- Personalized Content-Based recommendations.
+- Hybrid Recommendation demonstrations using simulated user profiles.
+- Improved TED Talk detail and recommendation cards.
+- Responsive layouts for mobile, tablet, and desktop screens.
+- System, Light, and Dark theme support.
+
+**Final Application URL:** https://ted-talks-personalized-recommender.streamlit.app/
+
+**Conclusion:** The project has progressed from dataset exploration and recommendation model development to an interactive, responsive, and publicly deployed Streamlit application. The original recommendation algorithms and their model artifacts remain unchanged during the UI enhancement and deployment process.
